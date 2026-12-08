@@ -42,7 +42,7 @@ export function getServerUrlObj(repositoryUrl: string | undefined): URL {
     const urlValue =
         repositoryUrl && repositoryUrl.trim().length > 0
             ? repositoryUrl
-            : process.env['GITHUB_SERVER_URL'] ?? DEFAULT_GITHUB_URL;
+            : (process.env['GITHUB_SERVER_URL'] ?? DEFAULT_GITHUB_URL);
     return new URL(urlValue);
 }
 
